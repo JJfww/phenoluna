@@ -109,3 +109,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .self-start { align-self: flex-start; }
 .check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-text); min-height: 32px; }
 .check input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+.name-note { max-width: 36ch; font-style: normal; }

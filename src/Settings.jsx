@@ -47,7 +47,7 @@ export function InkAndFont({ settings, onChange }) {
 async function shareOrDownload(blob, name) {
   const file = new File([blob], name, { type: 'application/json' });
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'Lunar Wheel backup' }); return true; } catch (e) { if (e.name === 'AbortError') return false; }
+    try { await navigator.share({ files: [file], title: 'PhenoLuna backup' }); return true; } catch (e) { if (e.name === 'AbortError') return false; }
   }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -146,9 +146,9 @@ export default function Settings({ settings, onChange, partners, onReload, persi
 
       <section className="card light stack gap8">
         <h2 className="label">KEEPING IT SAFE</h2>
-        <p className="small">Add Lunar Wheel to your Home Screen and open it from there: your phone then keeps its data for good. <a href="./about/#install">How to add it</a></p>
-        <p className="tiny">{persisted ? 'This phone has agreed to keep Lunar Wheel’s storage.' : 'Storage isn’t locked in yet. Opening from the Home Screen helps.'}</p>
-        <p className="tiny">Moon, sun and season times are worked out on this phone. Nothing you write is sent anywhere. <a href="./about/#privacy">Privacy</a> · <a href="./about/">About Lunar Wheel</a></p>
+        <p className="small">Add PhenoLuna to your Home Screen and open it from there: your phone then keeps its data for good. <a href="./about/#install">How to add it</a></p>
+        <p className="tiny">{persisted ? 'This phone has agreed to keep PhenoLuna’s storage.' : 'Storage isn’t locked in yet. Opening from the Home Screen helps.'}</p>
+        <p className="tiny">Moon, sun and season times are worked out on this phone. Nothing you write is sent anywhere. <a href="./about/#privacy">Privacy</a> · <a href="./about/">About PhenoLuna</a></p>
       </section>
     </div>
   );

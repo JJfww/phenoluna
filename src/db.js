@@ -1,4 +1,5 @@
 // Everything is kept in IndexedDB on this phone. Nothing here ever clears data on load.
+// The app was first called Lunar Wheel. Never rename the database: phones would lose their notes.
 const DB_NAME = 'lunar-wheel';
 const VERSION = 1;
 let dbPromise;

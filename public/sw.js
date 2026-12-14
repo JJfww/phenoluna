@@ -1,5 +1,5 @@
 // Bump the version on every deploy.
-const CACHE = 'lunar-wheel-v4';
+const CACHE = 'phenoluna-v5';
 const APP_SHELL = ['./', './manifest.webmanifest', './icon-192.png'];
 
 self.addEventListener('install', (event) => {

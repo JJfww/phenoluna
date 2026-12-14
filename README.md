@@ -1,4 +1,4 @@
-# Lunar Wheel
+# PhenoLuna
 
 A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. A phone web app: add it to your Home Screen and it works like an app, offline too.
 

@@ -2,6 +2,7 @@
 // The same file is how you share your wheel with someone else.
 import { getAll, put, get, emptyEntry } from './db.js';
 
+// Kept from the app's first name so every backup ever made still opens.
 export const FORMAT = 'lunar-wheel-backup';
 
 async function blobToDataUrl(blob) {
@@ -32,13 +33,13 @@ export async function makeBackup(settings) {
 
 export function backupFileName(settings) {
   const who = (settings.name || 'my').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'my';
-  return `lunar-wheel-${who}-${new Date().toISOString().slice(0, 10)}.json`;
+  return `phenoluna-${who}-${new Date().toISOString().slice(0, 10)}.json`;
 }
 
 export function readBackup(text) {
   let data;
-  try { data = JSON.parse(text); } catch { throw new Error('That file isn’t a Lunar Wheel backup.'); }
-  if (data?.format !== FORMAT || !Array.isArray(data.entries) || !data.person?.id) throw new Error('That file isn’t a Lunar Wheel backup.');
+  try { data = JSON.parse(text); } catch { throw new Error('That file isn’t a PhenoLuna backup.'); }
+  if (data?.format !== FORMAT || !Array.isArray(data.entries) || !data.person?.id) throw new Error('That file isn’t a PhenoLuna backup.');
   return data;
 }
 

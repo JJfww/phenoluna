@@ -29,6 +29,6 @@ describe('backups', () => {
   });
 
   it('rejects other files', () => {
-    expect(() => readBackup('{"hello":1}')).toThrow(/isn’t a Lunar Wheel backup/);
+    expect(() => readBackup('{"hello":1}')).toThrow(/isn’t a PhenoLuna backup/);
   });
 });

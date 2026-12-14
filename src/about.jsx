@@ -27,7 +27,7 @@ function Install() {
   return (
     <section id="install" className="section">
       <h2 className="serif">Put it on your phone</h2>
-      <p>Lunar Wheel is a web app: no App Store needed. Add it to your Home Screen once and it opens like any other app, works without a signal, and your phone keeps your notes safe.</p>
+      <p>PhenoLuna is a web app: no App Store needed. Add it to your Home Screen once and it opens like any other app, works without a signal, and your phone keeps your notes safe.</p>
       <div className="tabrow" role="tablist" aria-label="Your phone and browser">
         {Object.entries(INSTALL).map(([k, v]) => (
           <button key={k} role="tab" aria-selected={platform === k} className={platform === k ? 'on' : ''} onClick={() => setPlatform(k)}>{v.tab}</button>
@@ -36,8 +36,8 @@ function Install() {
       <div className="installcard" role="tabpanel">
         <ol className="steps">{it.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         {it.note && <p className="small muted">{it.note}</p>}
-        {prompt && platform === 'android' && <button className="btn gold" onClick={() => prompt.prompt()}>Install Lunar Wheel</button>}
-        <a className="btn gold" href={APP}>Open Lunar Wheel</a>
+        {prompt && platform === 'android' && <button className="btn gold" onClick={() => prompt.prompt()}>Install PhenoLuna</button>}
+        <a className="btn gold" href={APP}>Open PhenoLuna</a>
       </div>
     </section>
   );
@@ -52,18 +52,25 @@ function About() {
     <div className="about">
       <header className="hero">
         <Moon size={56} angle={info.angle} lit={info.lit} label={`Tonight’s moon: ${info.phase}`} />
-        <h1 className="serif">Lunar Wheel</h1>
+        <h1 className="serif">PhenoLuna</h1>
+        <p className="eyebrow">A NATURE & MOON JOURNAL</p>
         <p className="lede">Notice the natural world, one small observation a day.</p>
         <p className="muted">From one winter solstice to the next, with the moon and the seasons around it.</p>
         <div className="row gap8 wrap center-row">
-          <a className="btn gold" href={APP}>Open Lunar Wheel</a>
+          <a className="btn gold" href={APP}>Open PhenoLuna</a>
           <a className="btn outline" href="#install">Add it to your phone</a>
         </div>
       </header>
 
       <section className="section">
+        <h2 className="serif">The name</h2>
+        <p><strong><em>Phenology</em></strong> (from the Greek <em>phaino</em>, “to appear”) is the study of when things appear in nature: the first bloom, the returning birds, the first frost, the leaves turning. Gardeners, farmers and naturalists have kept phenology notes for centuries.</p>
+        <p><strong><em>Luna</em></strong> is the moon, the oldest calendar there is, keeping time while the seasons turn.</p>
+      </section>
+
+      <section className="section">
         <h2 className="serif">Why</h2>
-        <p>Most of what happens outside goes by without our noticing. Lunar Wheel is a quiet place to stop and write it down: a painted sky at sunset, the first daffodil, a day that threatened rain and never did, the night the frogs started singing.</p>
+        <p>Most of what happens outside goes by without our noticing. PhenoLuna is a quiet place to stop and write it down: a painted sky at sunset, the first daffodil, a day that threatened rain and never did, the night the frogs started singing.</p>
         <p>A few words is enough. Over a year, the small notes add up to a record of your own patch of the world, turning with the moon and the seasons.</p>
       </section>
 
@@ -129,7 +136,7 @@ function About() {
       </section>
 
       <footer className="foot small muted">
-        <p>Lunar Wheel is free. Questions or ideas? <a href="https://github.com/JJfww/lunar-wheel/issues">Leave a note on GitHub</a>.</p>
+        <p>PhenoLuna is free. Questions or ideas? <a href="https://github.com/JJfww/phenoluna/issues">Leave a note on GitHub</a>.</p>
         <p>Sky calculations by Astronomy Engine. Typefaces: Fraunces, Inter, Caveat, Kalam and Cormorant Garamond.</p>
       </footer>
     </div>

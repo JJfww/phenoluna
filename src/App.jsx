@@ -39,8 +39,9 @@ function Welcome({ settings, onChange, onDone }) {
     <div className="page welcome">
       <header className="pagehead">
         <Moon size={64} angle={150} lit={0.93} label="" />
-        <h1 className="serif">Welcome to Lunar Wheel</h1>
-        <p className="muted">A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. Everything you write stays on this phone. <a href="./about/">About Lunar Wheel</a></p>
+        <h1 className="serif">Welcome to PhenoLuna</h1>
+        <p className="muted small name-note"><em>Phenology</em>, from the Greek for “to appear”: noticing when things appear in nature. <em>Luna</em>, the moon that keeps time with them.</p>
+        <p className="muted">A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. Everything you write stays on this phone. <a href="./about/">About PhenoLuna</a></p>
       </header>
       <section className="card light stack gap16">
         <div className="stack gap4">
@@ -121,8 +122,8 @@ export default function App() {
           <div className="page">
             <header className="homehead">
               <div>
-                <h1 className="serif">Lunar Wheel</h1>
-                <p className="muted small">Solstice to solstice · {shortDate(wheel.startKey)}, {wheel.startKey.slice(0, 4)} – {shortDate(wheel.endKey)}, {wheel.endKey.slice(0, 4)}</p>
+                <h1 className="serif">PhenoLuna</h1>
+                <p className="muted small">A nature & moon journal · {shortDate(wheel.startKey)}, {wheel.startKey.slice(0, 4)} – {shortDate(wheel.endKey)}, {wheel.endKey.slice(0, 4)}</p>
               </div>
               {partners.length > 0 && (
                 <div className="toggle" role="group" aria-label="Whose entries to show">
