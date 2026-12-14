@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { getWheel, moonOn, dateOf } from './astro.js';
 import { MoonShape } from './icons.jsx';
-import { glow } from './theme.js';
+import { glow, wonderOf } from './theme.js';
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const SEASON_FILL = ['#1F2A44', '#1E3330', '#33301F', '#3A2722'];
@@ -78,8 +78,8 @@ export default function Wheel({ year, todayKey, selectedKey, entries, partners, 
         if (!mine && !theirs.length) return null;
         return (
           <g key={`e${d.key}`}>
-            {mine && (() => { const [x, y] = polar(118, ang(d.i)); return <circle cx={f(x)} cy={f(y)} r={mine.first ? 3.4 : 2.2} fill={glow(ink)} />; })()}
-            {theirs.map((p, n) => { const [x, y] = polar(111 - 5 * n, ang(d.i)); return <circle key={p.id} cx={f(x)} cy={f(y)} r={p.byDate[d.key].first ? 3 : 2} fill="none" stroke={glow(p.ink)} strokeWidth="1.3" />; })}
+            {mine && (() => { const [x, y] = polar(118, ang(d.i)); return <circle cx={f(x)} cy={f(y)} r={wonderOf(mine) ? 3.4 : 2.2} fill={glow(ink)} />; })()}
+            {theirs.map((p, n) => { const [x, y] = polar(111 - 5 * n, ang(d.i)); return <circle key={p.id} cx={f(x)} cy={f(y)} r={wonderOf(p.byDate[d.key]) ? 3 : 2} fill="none" stroke={glow(p.ink)} strokeWidth="1.3" />; })}
           </g>
         );
       })}

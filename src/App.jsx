@@ -4,7 +4,7 @@ import { getAll, put, remove, loadSettings, saveSettings, isEmptyEntry, askToPer
 import { Icon, Moon } from './icons.jsx';
 import Wheel from './Wheel.jsx';
 import DayPage from './DayPage.jsx';
-import Firsts from './Firsts.jsx';
+import Wonders from './Wonders.jsx';
 import Settings, { InkAndFont, useLocation } from './Settings.jsx';
 
 const QUARTER = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
@@ -40,7 +40,7 @@ function Welcome({ settings, onChange, onDone }) {
       <header className="pagehead">
         <Moon size={64} angle={150} lit={0.93} label="" />
         <h1 className="serif">Welcome to Lunar Wheel</h1>
-        <p className="muted">A year of small notes, from one winter solstice to the next, with the moon and the seasons around it. Everything you write stays on this phone.</p>
+        <p className="muted">A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. Everything you write stays on this phone.</p>
       </header>
       <section className="card light stack gap16">
         <div className="stack gap4">
@@ -155,11 +155,11 @@ export default function App() {
         {tab === 'day' && (
           <DayPage dayKey={dayKey || homeKey} settings={settings} entry={entries[dayKey || homeKey]} partners={partners} showPartners={partners.length > 0} onSave={saveEntry} onNav={(k) => { setDayKey(k); window.scrollTo(0, 0); }} />
         )}
-        {tab === 'firsts' && <Firsts wheel={wheel} entries={entries} settings={settings} partners={partners} showPartners={partners.length > 0} onOpen={open} />}
+        {tab === 'wonders' && <Wonders wheel={wheel} entries={entries} settings={settings} partners={partners} showPartners={partners.length > 0} onOpen={open} />}
         {tab === 'settings' && <Settings settings={settings} onChange={change} partners={partners} onReload={reload} persisted={persisted} entryCount={count} />}
       </main>
       <nav className="tabs" aria-label="Sections">
-        {[['wheel', 'Wheel'], ['today', 'Today'], ['firsts', 'Firsts'], ['settings', 'Settings']].map(([k, label]) => {
+        {[['wheel', 'Wheel'], ['today', 'Today'], ['wonders', 'Wonders'], ['settings', 'Settings']].map(([k, label]) => {
           const active = k === 'today' ? tab === 'day' : tab === k;
           return (
             <button key={k} aria-current={active ? 'page' : undefined} className={active ? 'on' : ''} onClick={() => { if (k === 'today') open(homeKey); else { setTab(k); window.scrollTo(0, 0); } }}>

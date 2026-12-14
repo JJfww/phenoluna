@@ -1,6 +1,6 @@
 # Lunar Wheel
 
-Phone PWA (React 19 + Vite, no backend) for a daily nature journal on a solstice-to-solstice "wheel of the year". Deployed to GitHub Pages from `main` (JJfww/lunar-wheel). Anyone can use it; each person's data lives only on their own phone.
+Phone PWA (React 19 + Vite, no backend) for noticing the natural world: a daily nature journal on a solstice-to-solstice "wheel of the year". Deployed to GitHub Pages from `main` (JJfww/lunar-wheel). Anyone can use it; each person's data lives only on their own phone.
 
 ## Commands
 
@@ -15,7 +15,7 @@ npm run build
 - `src/astro.js`: every sky fact (wheel days, weekdays, moon quarters and names, seasonal blue moons, sabbats, eclipses, rise/set), computed with astronomy-engine in the phone's time zone. A wheel runs from the local date of the December solstice to the day before the next one. The first wheel is 2026.
 - `src/db.js`: IndexedDB stores `entries` (keyed by date), `media` (photo, sketch and voice blobs), `partners` (other people's imported wheels), `settings`.
 - `src/backup.js`: backup file = JSON with media as data URLs. Restoring your own backup never deletes and keeps the newer copy of each day. Another person's backup is stored as a partner and replaces their older copy.
-- `src/App.jsx` (home wheel, welcome, tabs), `Wheel.jsx`, `DayPage.jsx`, `Firsts.jsx`, `Settings.jsx`, `theme.js` (inks, fonts, stamps, print line), `icons.jsx`, `media.js`.
+- `src/App.jsx` (home wheel, welcome, tabs), `Wheel.jsx`, `DayPage.jsx`, `Wonders.jsx`, `Settings.jsx`, `theme.js` (inks, fonts, stamps, print line), `icons.jsx`, `media.js`.
 - Design canvas: https://claude.ai/artifact/Gwj4qLn1HRibnB5LHzyjmH
 
 ## Rules that matter
@@ -24,5 +24,6 @@ npm run build
 - **Calendar accuracy is the point.** Dates, weekdays and moon data come from `astro.js`; keep `astro.test.js` covering them.
 - **Bump `CACHE` in `public/sw.js`** on every deploy.
 - Each day has a full note and a short print line (`PRINT_LIMIT`, first sentence by default) for a printed wheel at year end. The print layouts (24×36 personal, 36×36 shared, firsts-only) and a "year in moons" video are planned, not built.
+- **The purpose is observation of the natural world, not just firsts.** A day's stamped highlight is `entry.wonder` `{label, stamp, first}`; `first` marks a first of the year. Older entries stored `entry.first` `{label, stamp}`; always read through `wonderOf()`.
 - New stamps go in `STAMPS` in `theme.js` (24×24, stroked).
 - Plain, warm UI wording; touch targets at least 44 px.

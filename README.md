@@ -1,9 +1,10 @@
 # Lunar Wheel
 
-A year of small nature notes, from one winter solstice to the next, with the moon and the seasons around it. A phone web app: add it to your Home Screen and it works like an app, offline too.
+A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. A phone web app: add it to your Home Screen and it works like an app, offline too.
 
 - Write a note every day, by typing or with the keyboard's microphone
-- Mark the year's firsts (first daffodil, first snow) with a drawn stamp
+- Stamp what you noticed (a painted sky, cloudy but no rain, the first daffodil) and mark the year's firsts
+- A different gentle prompt each day: what did the sky do, what did you hear outside
 - Add photos, your own sketches, and voice notes
 - See each day's moon phase, full moon names, moonrise and sunrise, solstices, equinoxes, cross-quarter days and eclipses, all worked out on the phone
 - Pick your own ink color and handwriting font

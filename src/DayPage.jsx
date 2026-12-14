@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { dayInfo, longDate, timeText, addDays, getWheel, wheelYearFor } from './astro.js';
 import { Icon, Moon, Stamp } from './icons.jsx';
-import { STAMPS, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf } from './theme.js';
+import { STAMPS, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf, wonderOf, promptFor } from './theme.js';
 import { emptyEntry } from './db.js';
 import { saveMedia, deleteMedia, shrinkImage, useMediaUrl, canRecord, startRecording } from './media.js';
 
@@ -58,10 +58,13 @@ function PartnerPage({ partner, entry }) {
   return (
     <section className="paper" style={{ '--ink': partner.ink }}>
       <div className="row between"><span className="label">{(partner.name || 'Partner').toUpperCase()}’S PAGE</span></div>
-      {entry.first && (
+      {wonderOf(entry) && (
         <div className="first">
-          <Stamp name={entry.first.stamp} size={32} color={partner.ink} />
-          <span style={fontStyle(partner.font, 18)}>{entry.first.label}</span>
+          <Stamp name={wonderOf(entry).stamp} size={32} color={partner.ink} />
+          <div className="stack gap2">
+            {wonderOf(entry).first && <span className="label">A FIRST OF THE YEAR</span>}
+            <span style={fontStyle(partner.font, 18)}>{wonderOf(entry).label}</span>
+          </div>
         </div>
       )}
       {entry.note && <p className="hand" style={fontStyle(partner.font)}>{entry.note}</p>}
@@ -114,6 +117,12 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
     try { setRecording(await startRecording()); } catch { setProblem('The microphone isn’t available. Check that this app is allowed to use it in your phone’s settings.'); }
   };
 
+  const wonder = wonderOf(entry);
+  // The stamped highlight of the day: any wonder, and maybe a first.
+  const setWonder = (patch, now) => {
+    const current = wonderOf(latest.current) || { label: '', stamp: 'sunset', first: false };
+    change({ wonder: { ...current, ...patch }, first: null }, now);
+  };
   const removeMedia = async (id) => { change({ media: latest.current.media.filter((x) => x !== id) }, true); await deleteMedia(id); };
   const line = printLineOf(entry);
   const over = line.length - PRINT_LIMIT;
@@ -138,28 +147,29 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
           <span className="tiny">Saved on this phone</span>
         </div>
         <label className="sr" htmlFor="note">Today’s note</label>
-        <textarea id="note" className="hand" style={fontStyle(settings.font)} rows={5} value={entry.note} placeholder="What did you notice today?" onChange={(e) => change({ note: e.target.value })} />
+        <textarea id="note" className="hand" style={fontStyle(settings.font)} rows={5} value={entry.note} placeholder={promptFor(dayKey)} onChange={(e) => change({ note: e.target.value })} />
         <div className="stack gap4">
           <label className="tiny" htmlFor="printline">Line for the printed wheel</label>
           <input id="printline" className="printline" value={entry.printLine ?? ''} placeholder={autoPrintLine(entry.note) || 'A few words for the poster'} onChange={(e) => change({ printLine: e.target.value })} />
           <span className={`tiny ${over > 0 ? 'warn' : ''}`}>{line ? (over > 0 ? `${over} characters too long for the print` : `Fits on the print · ${PRINT_LIMIT - line.length} left`) : 'Uses the first sentence of your note unless you write one here'}</span>
         </div>
 
-        {entry.first ? (
+        {wonder ? (
           <div className="first">
-            <button className="stampbtn" aria-label="Change stamp" onClick={() => setStampsOpen(!stampsOpen)}><Stamp name={entry.first.stamp} size={36} color={settings.ink} /></button>
-            <div className="stack gap2 grow">
-              <label className="label" htmlFor="firstlabel">A FIRST OF THE YEAR</label>
-              <input id="firstlabel" className="hand firstinput" style={fontStyle(settings.font, 17)} value={entry.first.label} placeholder="First daffodil" onChange={(e) => change({ first: { ...latest.current.first, label: e.target.value } })} />
+            <button className="stampbtn" aria-label="Change stamp" onClick={() => setStampsOpen(!stampsOpen)}><Stamp name={wonder.stamp} size={36} color={settings.ink} /></button>
+            <div className="stack gap4 grow">
+              <label className="label" htmlFor="wonderlabel">{wonder.first ? 'A FIRST OF THE YEAR' : 'SOMETHING I NOTICED'}</label>
+              <input id="wonderlabel" className="hand firstinput" style={fontStyle(settings.font, 17)} value={wonder.label} placeholder={wonder.first ? 'First daffodil' : 'A painted sky at sunset'} onChange={(e) => setWonder({ label: e.target.value })} />
+              <label className="check"><input type="checkbox" checked={!!wonder.first} onChange={(e) => setWonder({ first: e.target.checked }, true)} />It’s a first of the year</label>
             </div>
-            <button className="iconbtn" aria-label="Remove the first" onClick={() => { change({ first: null }, true); setStampsOpen(false); }}><Icon name="close" size={18} /></button>
+            <button className="iconbtn" aria-label="Remove the stamp" onClick={() => { change({ wonder: null, first: null }, true); setStampsOpen(false); }}><Icon name="close" size={18} /></button>
           </div>
         ) : null}
         {stampsOpen && (
           <div className="stamps" role="group" aria-label="Choose a stamp">
             {Object.keys(STAMPS).map((s) => (
-              <button key={s} className={`stampbtn ${entry.first?.stamp === s ? 'on' : ''}`} aria-pressed={entry.first?.stamp === s} onClick={() => { change({ first: { label: entry.first?.label ?? '', stamp: s } }, true); setStampsOpen(false); }}>
-                <Stamp name={s} size={32} color={settings.ink} /><span>{s}</span>
+              <button key={s} className={`stampbtn ${wonder?.stamp === s ? 'on' : ''}`} aria-pressed={wonder?.stamp === s} onClick={() => { setWonder({ stamp: s }, true); setStampsOpen(false); }}>
+                <Stamp name={s} size={30} color={settings.ink} /><span>{s}</span>
               </button>
             ))}
             <p className="tiny full">Want another stamp? Ask, and it will be drawn and added.</p>
@@ -176,7 +186,7 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
         )}
         <label className="toolbtn"><Icon name="photo" />Photo<input type="file" accept="image/*" onChange={addFile('photo')} /></label>
         <label className="toolbtn"><Icon name="sketch" />Sketch<input type="file" accept="image/*" onChange={addFile('sketch')} /></label>
-        <button onClick={() => { if (!entry.first) change({ first: { label: '', stamp: 'leaf' } }, true); setStampsOpen(true); }}><Icon name="stamp" />{entry.first ? 'Stamp' : 'A first'}</button>
+        <button onClick={() => { if (!wonder) setWonder({}, true); setStampsOpen(true); }}><Icon name="stamp" />Stamp</button>
       </div>
       <p className="tiny muted pad">Tip: tap the microphone on your keyboard to talk instead of type.</p>
 

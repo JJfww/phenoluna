@@ -51,8 +51,8 @@ export async function loadSettings() {
 }
 export const saveSettings = (settings) => put('settings', settings, 'settings');
 
-export const emptyEntry = (date) => ({ date, note: '', printLine: null, first: null, media: [], updatedAt: 0 });
-export const isEmptyEntry = (e) => !e || (!e.note.trim() && !e.first && !(e.media || []).length && !(e.printLine || '').trim());
+export const emptyEntry = (date) => ({ date, note: '', printLine: null, wonder: null, media: [], updatedAt: 0 });
+export const isEmptyEntry = (e) => !e || (!e.note.trim() && !e.first && !e.wonder && !(e.media || []).length && !(e.printLine || '').trim());
 
 // Ask the browser not to clear this site's storage when the phone runs low on space.
 export async function askToPersist() {
