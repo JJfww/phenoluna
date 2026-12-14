@@ -172,7 +172,7 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
                 <Stamp name={s} size={30} color={settings.ink} /><span>{s}</span>
               </button>
             ))}
-            <p className="tiny full">Want another stamp? Ask, and it will be drawn and added.</p>
+            <p className="tiny full">New stamps are added from time to time.</p>
           </div>
         )}
 
