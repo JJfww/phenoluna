@@ -141,9 +141,9 @@ export default function Settings({ settings, onChange, partners, onReload, persi
 
       <section className="card light stack gap8">
         <h2 className="label">KEEPING IT SAFE</h2>
-        <p className="small">Add Lunar Wheel to your Home Screen: in Safari tap Share, then “Add to Home Screen.” Opened from there, your phone keeps its data for good.</p>
+        <p className="small">Add Lunar Wheel to your Home Screen and open it from there: your phone then keeps its data for good. <a href="./about/#install">How to add it</a></p>
         <p className="tiny">{persisted ? 'This phone has agreed to keep Lunar Wheel’s storage.' : 'Storage isn’t locked in yet. Opening from the Home Screen helps.'}</p>
-        <p className="tiny">Moon, sun and season times are worked out on this phone. Nothing you write is sent anywhere.</p>
+        <p className="tiny">Moon, sun and season times are worked out on this phone. Nothing you write is sent anywhere. <a href="./about/#privacy">Privacy</a> · <a href="./about/">About Lunar Wheel</a></p>
       </section>
     </div>
   );

@@ -6,6 +6,7 @@ import Wheel from './Wheel.jsx';
 import DayPage from './DayPage.jsx';
 import Wonders from './Wonders.jsx';
 import Settings, { InkAndFont, useLocation } from './Settings.jsx';
+import { detectPlatform, isInstalled, INSTALL } from './install.js';
 
 const QUARTER = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
 
@@ -31,7 +32,6 @@ function useToday() {
   return today;
 }
 
-const standalone = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
 
 function Welcome({ settings, onChange, onDone }) {
   const [findMe, status] = useLocation((location) => onChange({ location }));
@@ -40,7 +40,7 @@ function Welcome({ settings, onChange, onDone }) {
       <header className="pagehead">
         <Moon size={64} angle={150} lit={0.93} label="" />
         <h1 className="serif">Welcome to Lunar Wheel</h1>
-        <p className="muted">A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. Everything you write stays on this phone.</p>
+        <p className="muted">A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. Everything you write stays on this phone. <a href="./about/">About Lunar Wheel</a></p>
       </header>
       <section className="card light stack gap16">
         <div className="stack gap4">
@@ -54,7 +54,13 @@ function Welcome({ settings, onChange, onDone }) {
           {settings.location ? <p className="small">Location saved.</p> : <button className="btn ghost" onClick={findMe}><Icon name="location" size={18} />Use my location</button>}
           {status && <p className="small" role="status">{status}</p>}
         </div>
-        {!standalone() && <p className="small note">On iPhone: tap Share in Safari, then “Add to Home Screen.” Lunar Wheel then opens like an app and your phone keeps its data safe.</p>}
+        {!isInstalled() && (
+          <div className="small note">
+            <strong>Add it to your Home Screen</strong> so it opens like an app and your phone keeps your notes safe.
+            <ol className="steps">{INSTALL[detectPlatform()].steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <a href="./about/#install">Other phones and browsers</a>
+          </div>
+        )}
         <button className="btn gold" onClick={onDone}>Begin</button>
       </section>
     </div>
