@@ -140,6 +140,11 @@ export default function Settings({ settings, onChange, partners, onReload, persi
       </section>
 
       <section className="card light stack gap8">
+        <h2 className="label">PRINTING</h2>
+        <p className="small">After a full year, you’ll have printing options: your own wheel as a poster, one wheel for two people in both your inks, or a booklet of every note. The “line for the printed wheel” on each day is what shows on the poster.</p>
+      </section>
+
+      <section className="card light stack gap8">
         <h2 className="label">KEEPING IT SAFE</h2>
         <p className="small">Add Lunar Wheel to your Home Screen and open it from there: your phone then keeps its data for good. <a href="./about/#install">How to add it</a></p>
         <p className="tiny">{persisted ? 'This phone has agreed to keep Lunar Wheel’s storage.' : 'Storage isn’t locked in yet. Opening from the Home Screen helps.'}</p>
