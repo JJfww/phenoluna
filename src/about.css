@@ -32,3 +32,5 @@
 .note a { color: var(--ink-text); font-weight: 600; }
 .welcome .pagehead a { color: var(--gold); }
 .card.light a { color: var(--ink-text); }
+
+.soon { font-weight: 400; font-size: 0.8em; opacity: 0.7; }

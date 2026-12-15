@@ -140,7 +140,7 @@ export default function Settings({ settings, onChange, partners, onReload, persi
       </section>
 
       <section className="card light stack gap8">
-        <h2 className="label">PRINTING</h2>
+        <h2 className="label">PRINTING (IN DEVELOPMENT)</h2>
         <p className="small">After a full year, you’ll have printing options: your own wheel as a poster, one wheel for two people in both your inks, or a booklet of every note. The “line for the printed wheel” on each day is what shows on the poster.</p>
       </section>
 

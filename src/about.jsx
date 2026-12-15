@@ -109,7 +109,7 @@ function About() {
           </div>
           <div className="feature">
             <Icon name="wheel" size={26} />
-            <h3>Print your year</h3>
+            <h3>Print your year <span className="soon">(in development)</span></h3>
             <p>After a full year, you’ll have printing options: a poster of your own wheel with a short line for every day, one wheel for two people in both your inks, or a booklet of every note. Keep writing; the printing comes once your year is done.</p>
           </div>
         </div>
