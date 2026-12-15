@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wonderOf, promptFor, PROMPTS, printLineOf, STAMPS } from './theme.js';
+import { wonderOf, promptFor, PROMPTS, printLineOf, STAMPS, STAMP_GROUPS, groupOfStamp } from './theme.js';
 
 describe('wonders', () => {
   it('reads older first-only entries as firsts', () => {
@@ -16,5 +16,13 @@ describe('wonders', () => {
   });
   it('uses the first sentence for the print line', () => {
     expect(printLineOf({ note: 'Cloudy all day but it never rained. Wind from the south.' })).toBe('Cloudy all day but it never rained.');
+  });
+  it('puts every stamp in exactly one category, and keeps the old stamps', () => {
+    const grouped = STAMP_GROUPS.flatMap((g) => g.stamps);
+    expect(new Set(grouped).size).toBe(grouped.length);
+    expect([...grouped].sort()).toEqual(Object.keys(STAMPS).sort());
+    for (const old of ['sunset', 'cloud', 'rain', 'rainbow', 'wind', 'snowflake', 'moon', 'stars', 'tree', 'leaf', 'daffodil', 'mushroom', 'bird', 'butterfly', 'caterpillar', 'firefly']) expect(STAMPS[old]).toBeTruthy();
+    expect(STAMP_GROUPS[groupOfStamp('frog')].name).toBe('Other wildlife');
+    expect(groupOfStamp('gone')).toBe(0);
   });
 });

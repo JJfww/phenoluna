@@ -35,7 +35,46 @@ export const STAMPS = {
   butterfly: '<path d="M12 7.5v11.5M12 9.5c-2-4-8-5-8-1 0 3 3 4.5 8 4M12 9.5c2-4 8-5 8-1 0 3-3 4.5-8 4M12 12.5c-3 0-6 1.5-5.5 4 .5 2 3.5 1.5 5.5-1.5M12 12.5c3 0 6 1.5 5.5 4-.5 2-3.5 1.5-5.5-1.5M11.2 7.5L9.8 5M12.8 7.5L14.2 5"/>',
   caterpillar: '<circle cx="4.5" cy="15" r="2.4"/><circle cx="8.8" cy="14" r="2.4"/><circle cx="13.1" cy="15" r="2.4"/><circle cx="17.4" cy="13.6" r="2.6"/><path d="M16.6 11.1L15.6 8.4M18.6 11.2L20 8.6M4.5 17.4V19.5M8.8 16.4V19.5M13.1 17.4V19.5"/>',
   firefly: '<ellipse cx="12" cy="14" rx="2.2" ry="3"/><path d="M12 11V9.2M10 12.5c-2-1.5-4-1.2-5 .3M14 12.5c2-1.5 4-1.2 5 .3M12 3v2.2M5.6 5.6l1.6 1.6M18.4 5.6l-1.6 1.6M12 19.5V21"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  storm: '<path d="M7 15.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7 15.5z"/><path d="M12.8 13l-2.3 4h3l-2.3 4.5"/>',
+  fog: '<path d="M3 8c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 12.5c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/>',
+  evergreen: '<path d="M12 2.5L7 9.5h3l-4.5 6h4L6 20h12l-3.5-4.5h4L14 9.5h3z"/><path d="M12 20v2"/>',
+  sprout: '<path d="M12 21v-9M12 12c0-3.5-2.5-6-6.5-6 0 3.5 2.5 6 6.5 6zM12 14.5c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6zM7 21h10"/>',
+  tulip: '<path d="M7.5 4.5l2.2 2.2L12 3.5l2.3 3.2 2.2-2.2v4.5a4.5 4.5 0 0 1-9 0z"/><path d="M12 13.5v8M12 19c-1.2-2.2-3.2-3.4-5.5-3.4.4 2.3 2.5 3.6 5.5 3.4z"/>',
+  berries: '<circle cx="8.5" cy="15.5" r="3"/><circle cx="15.5" cy="15.5" r="3"/><circle cx="12" cy="19.8" r="2.4"/><path d="M8.5 12.5L12 6l3.5 6.5M12 6c1.5-1.6 4-2 6-1-1.5 1.6-4 2-6 1z"/>',
+  acorn: '<path d="M5.5 10.5a6.5 4.5 0 0 1 13 0z"/><path d="M12 6V3.5M6.5 10.5c0 5 2.5 9 5.5 10 3-1 5.5-5 5.5-10"/>',
+  bee: '<ellipse cx="12.5" cy="14" rx="5.5" ry="4"/><circle cx="5" cy="14" r="2"/><path d="M10.5 10.3v7.4M13.5 10.1v7.8M18 14h2.2M4.2 12.2L3 10M5.8 12.2l.6-2.3"/><path d="M10.5 10.3c-2-3-.5-6 1.8-5.3 1.6.5 1.4 3 .2 5.2M13.5 10.1c.6-3 3.2-4.3 4.5-2.8 1 1.2-.3 3-2.2 4"/>',
+  ladybug: '<circle cx="12" cy="13.5" r="6.5"/><path d="M12 7v13M9.5 7.5a2.5 2.5 0 0 1 5 0M10 5.6L8.6 3.5M14 5.6l1.4-2.1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9.2" cy="16.5" r="1"/><circle cx="14.8" cy="16.5" r="1"/>',
+  dragonfly: '<path d="M12 6v15"/><circle cx="12" cy="4.5" r="1.5"/><path d="M12 8c-3-2.5-8-2.5-9-1 1 2 6 2.5 9 1zM12 8c3-2.5 8-2.5 9-1-1 2-6 2.5-9 1zM12 10.5c-2.5-.5-7 .5-7.5 2.3 1.5 1.2 5.5-.5 7.5-2.3zM12 10.5c2.5-.5 7 .5 7.5 2.3-1.5 1.2-5.5-.5-7.5-2.3z"/>',
+  web: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/><path d="M12 8l2.8 1.2L16 12l-1.2 2.8L12 16l-2.8-1.2L8 12l1.2-2.8zM12 4.5l5.3 2.2 2.2 5.3-2.2 5.3-5.3 2.2-5.3-2.2L4.5 12l2.2-5.3z"/>',
+  flock: '<path d="M3 9.5q2-2 3.5 0 1.5-2 3.5 0M11 5.5q2-2 3.5 0 1.5-2 3.5 0M13 13.5q2-2 3.5 0 1.5-2 3.5 0M5 17.5q2-2 3.5 0 1.5-2 3.5 0"/>',
+  owl: '<path d="M6 4.5l2.5 2.5h7L18 4.5v10a6 6 0 0 1-12 0z"/><circle cx="9.5" cy="11" r="2"/><circle cx="14.5" cy="11" r="2"/><path d="M11.2 13.5L12 15l.8-1.5M9.5 20.3v1.5M14.5 20.3v1.5"/>',
+  feather: '<path d="M19.5 4.5C12 5 7 10 6.5 17.5c5.5-.5 11.5-5 13-13z"/><path d="M4 20.5L16 8.5M9.5 15h4M12.5 12l4-.4"/>',
+  nest: '<path d="M3.5 13h17c-.5 4-4 6.5-8.5 6.5S4 17 3.5 13z"/><path d="M5.5 15.8h13M8 18.2h8"/><ellipse cx="8.5" cy="10.4" rx="2" ry="2.6"/><ellipse cx="12" cy="9.6" rx="2" ry="2.6"/><ellipse cx="15.5" cy="10.4" rx="2" ry="2.6"/>',
+  tracks: '<ellipse cx="12" cy="16" rx="4" ry="3.5"/><ellipse cx="6" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="9.8" cy="6.5" rx="1.8" ry="2.4"/><ellipse cx="14.2" cy="6.5" rx="1.8" ry="2.4"/><ellipse cx="18" cy="10.5" rx="1.8" ry="2.3"/>',
+  rabbit: '<circle cx="12" cy="15" r="5.5"/><path d="M10 9.9C9 6 9 3 10.2 2.8s2 3.5 1.6 7M14 9.9c1-3.9 1-6.9-.2-7.1s-2 3.5-1.6 7"/><circle cx="10" cy="14.5" r=".6"/><circle cx="14" cy="14.5" r=".6"/><path d="M11.2 17l.8.6.8-.6"/>',
+  frog: '<ellipse cx="12" cy="14.5" rx="8" ry="5.5"/><circle cx="8.3" cy="8.6" r="2.4"/><circle cx="15.7" cy="8.6" r="2.4"/><circle cx="8.3" cy="8.6" r=".5"/><circle cx="15.7" cy="8.6" r=".5"/><path d="M8 15.5c2.5 1.5 5.5 1.5 8 0"/>',
+  fish: '<path d="M3 12c3-4.5 9-6 13.5-2l4-3v10l-4-3C12 18 6 16.5 3 12z"/><circle cx="7.5" cy="11.3" r=".7"/><path d="M10.5 9.5c1 1.5 1 3.5 0 5"/>',
+  snail: '<circle cx="10.5" cy="12" r="6"/><path d="M10.5 12a1.5 1.5 0 1 1 1.5 1.5 3 3 0 0 1-3-3 4.5 4.5 0 0 1 4.5-4.5"/><path d="M2.5 18.5h15a3 3 0 0 0 3-3V11M20.5 11l-1-3M20.5 11l1.6-2.6"/>',
+  turtle: '<path d="M4 15a7 6 0 0 1 14 0z"/><path d="M8 15l1.5-4h5l1.5 4M18 15c1-2.5 4-2.5 4 0s-2 1.5-4 0M6.5 15v2.5M15.5 15v2.5"/>',
+  dog: '<path d="M7 7.5C4.5 6 3 8 3.5 11s1.5 4 3 3.5M17 7.5c2.5-1.5 4 .5 3.5 3.5s-1.5 4-3 3.5"/><path d="M7 7.5C8 6 10 5.5 12 5.5s4 .5 5 2c1 2 1 5 .5 7.5-.8 3.5-3 5.5-5.5 5.5s-4.7-2-5.5-5.5C6 12.5 6 9.5 7 7.5z"/><circle cx="9.8" cy="11.5" r=".7"/><circle cx="14.2" cy="11.5" r=".7"/><path d="M11 15h2l-1 1.2zM12 16.2v1.3"/>',
+  cat: '<path d="M5 4.5l3.5 4a8 8 0 0 1 7 0l3.5-4V13A7 6.5 0 0 1 5 13z"/><circle cx="9.5" cy="12.5" r=".7"/><circle cx="14.5" cy="12.5" r=".7"/><path d="M11.2 15h1.6l-.8 1zM12 16v1M2.5 14.5l4.5.5M3 18l4-1.3M21.5 14.5L17 15M21 18l-4-1.3"/>',
+  child: '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5v7M12 9.5L7.5 6M12 9.5l4.5-3.5M12 14.5l-3 6.5M12 14.5l3 6.5"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  house: '<path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>',
+  campfire: '<path d="M12 3c2.5 3 4.5 5 4.5 8a4.5 4.5 0 0 1-9 0c0-1.5.8-2.8 1.8-3.6.2 1.4.9 2.3 1.9 2.6-.6-2.4 0-4.8.8-7z"/><path d="M5 20.5l14-3M5 17.5l14 3"/>',
 };
+
+// The stamp picker shows one group at a time. Every stamp is in exactly one group.
+export const STAMP_GROUPS = [
+  { name: 'Weather & sky', stamps: ['sun', 'sunset', 'cloud', 'rain', 'storm', 'fog', 'wind', 'snowflake', 'rainbow', 'moon', 'stars'] },
+  { name: 'Plants', stamps: ['tree', 'evergreen', 'leaf', 'sprout', 'daffodil', 'tulip', 'berries', 'acorn', 'mushroom'] },
+  { name: 'Bugs & insects', stamps: ['butterfly', 'caterpillar', 'bee', 'ladybug', 'dragonfly', 'firefly', 'web'] },
+  { name: 'Birds', stamps: ['bird', 'flock', 'owl', 'feather', 'nest'] },
+  { name: 'Other wildlife', stamps: ['tracks', 'rabbit', 'frog', 'fish', 'snail', 'turtle'] },
+  { name: 'Other', stamps: ['dog', 'cat', 'child', 'heart', 'house', 'campfire'] },
+];
+export const groupOfStamp = (name) => Math.max(0, STAMP_GROUPS.findIndex((g) => g.stamps.includes(name)));
 
 // Short line for the printed wheel: what you typed, or the first sentence of the note.
 export const PRINT_LIMIT = 50;

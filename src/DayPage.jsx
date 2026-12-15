@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { dayInfo, longDate, timeText, addDays, getWheel, wheelYearFor } from './astro.js';
 import { Icon, Moon, Stamp } from './icons.jsx';
-import { STAMPS, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf, wonderOf, promptFor } from './theme.js';
+import { STAMP_GROUPS, groupOfStamp, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf, wonderOf, promptFor } from './theme.js';
 import { emptyEntry } from './db.js';
 import { saveMedia, deleteMedia, shrinkImage, useMediaUrl, canRecord, startRecording } from './media.js';
 
@@ -77,6 +77,7 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
   const info = dayInfo(dayKey, settings.location);
   const [entry, setEntry] = useState(saved || emptyEntry(dayKey));
   const [stampsOpen, setStampsOpen] = useState(false);
+  const [stampGroup, setStampGroup] = useState(null);
   const [recording, setRecording] = useState(null);
   const [problem, setProblem] = useState('');
   const timer = useRef();
@@ -167,8 +168,14 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
         ) : null}
         {stampsOpen && (
           <div className="stamps" role="group" aria-label="Choose a stamp">
-            {Object.keys(STAMPS).map((s) => (
-              <button key={s} className={`stampbtn ${wonder?.stamp === s ? 'on' : ''}`} aria-pressed={wonder?.stamp === s} onClick={() => { setWonder({ stamp: s }, true); setStampsOpen(false); }}>
+            <div className="stampgroups full" role="tablist">
+              {STAMP_GROUPS.map((g, gi) => {
+                const on = gi === (stampGroup ?? groupOfStamp(wonder?.stamp));
+                return <button key={g.name} role="tab" aria-selected={on} className={`sgroup ${on ? "on" : ""}`} onClick={() => setStampGroup(gi)}>{g.name}</button>;
+              })}
+            </div>
+            {STAMP_GROUPS[stampGroup ?? groupOfStamp(wonder?.stamp)].stamps.map((s) => (
+              <button key={s} className={`stampbtn ${wonder?.stamp === s ? 'on' : ''}`} aria-pressed={wonder?.stamp === s} onClick={() => { setWonder({ stamp: s }, true); setStampsOpen(false); setStampGroup(null); }}>
                 <Stamp name={s} size={30} color={settings.ink} /><span>{s}</span>
               </button>
             ))}

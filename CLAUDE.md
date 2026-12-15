@@ -27,5 +27,5 @@ npm run build
 - **Bump `CACHE` in `public/sw.js`** on every deploy.
 - Each day has a full note and a short print line (`PRINT_LIMIT`, first sentence by default) for a printed wheel at year end. The print layouts (24×36 personal, 36×36 shared, firsts-only) and a "year in moons" video are planned, not built.
 - **The purpose is observation of the natural world, not just firsts.** A day's stamped highlight is `entry.wonder` `{label, stamp, first}`; `first` marks a first of the year. Older entries stored `entry.first` `{label, stamp}`; always read through `wonderOf()`.
-- New stamps go in `STAMPS` in `theme.js` (24×24, stroked).
+- New stamps go in `STAMPS` in `theme.js` (24×24, stroked) and in exactly one category of `STAMP_GROUPS` (the picker shows one category at a time). Never remove or rename a stamp key: saved days refer to it.
 - Plain, warm UI wording; touch targets at least 44 px.
