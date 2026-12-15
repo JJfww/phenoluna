@@ -155,8 +155,8 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
         <textarea id="note" className="hand" style={fontStyle(settings.font)} rows={5} value={entry.note} placeholder={promptFor(dayKey)} onChange={(e) => change({ note: e.target.value })} />
         <div className="stack gap4">
           <label className="tiny" htmlFor="printline">Line for the printed wheel</label>
-          <input id="printline" className="printline" value={entry.printLine ?? ''} placeholder={autoPrintLine(entry.note) || 'A few words for the poster'} onChange={(e) => change({ printLine: e.target.value })} />
-          <span className={`tiny ${over > 0 ? 'warn' : ''}`}>{line ? (over > 0 ? `${over} characters too long for the print` : `Fits on the print · ${PRINT_LIMIT - line.length} left`) : 'Uses the first sentence of your note unless you write one here'}</span>
+          <input id="printline" className="printline" value={entry.printLine ?? ''} placeholder={autoPrintLine(entry) || 'A few words for the poster'} onChange={(e) => change({ printLine: e.target.value })} />
+          <span className={`tiny ${over > 0 ? 'warn' : ''}`}>{line ? (over > 0 ? `${over} characters too long for the print` : (entry.printLine ?? '').trim() ? `Fits on the print · ${PRINT_LIMIT - line.length} left` : 'Filled in for you. Type here to change it.') : 'Filled in from your note, or type your own.'}</span>
         </div>
 
         {wonder ? (

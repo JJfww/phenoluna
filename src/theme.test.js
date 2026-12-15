@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wonderOf, promptFor, PROMPTS, printLineOf, STAMPS, STAMP_GROUPS, groupOfStamp, RETIRED_STAMPS } from './theme.js';
+import { wonderOf, promptFor, PROMPTS, printLineOf, shortenLine, PRINT_LIMIT, STAMPS, STAMP_GROUPS, groupOfStamp, RETIRED_STAMPS } from './theme.js';
 
 describe('wonders', () => {
   it('reads older first-only entries as firsts', () => {
@@ -34,5 +34,31 @@ describe('voice to text', () => {
     expect(appendSpoken('Cold morning.', 'frost on the grass')).toBe('Cold morning. Frost on the grass');
     expect(appendSpoken('The geese', 'were loud today')).toBe('The geese were loud today');
     expect(appendSpoken('Hello', '   ')).toBe('Hello');
+  });
+});
+
+describe('print line', () => {
+  const fits = (t) => expect(t.length).toBeLessThanOrEqual(PRINT_LIMIT);
+  it('keeps a short first sentence as it is', () => {
+    expect(printLineOf({ note: 'First snow. It melted by noon.' })).toBe('First snow.');
+  });
+  it('uses the stamp words when the sentence is too long', () => {
+    const entry = { note: 'Walked down to the creek after lunch and the whole bank was covered in yellow daffodils nodding in the wind', wonder: { label: 'First daffodils', stamp: 'daffodil', first: true } };
+    expect(printLineOf(entry)).toBe('First daffodils');
+  });
+  it('cuts a long sentence at a natural break', () => {
+    const t = printLineOf({ note: 'The sky turned pink and orange over the field, and the geese came in low, calling to each other the whole way.' });
+    expect(t).toBe('The sky turned pink and orange over the field'); fits(t);
+  });
+  it('falls back to a word cut with an ellipsis', () => {
+    const t = shortenLine('Extraordinarily vivid crimson wildflowers everywhere imaginable throughout the meadow');
+    expect(t.endsWith('…')).toBe(true); fits(t);
+    expect(t).not.toMatch(/\s…$/);
+  });
+  it('drops a leading "Today"', () => {
+    expect(shortenLine('Today, saw a heron')).toBe('Saw a heron');
+  });
+  it('lets a typed line win', () => {
+    expect(printLineOf({ note: 'A long note here.', printLine: 'Heron!' })).toBe('Heron!');
   });
 });

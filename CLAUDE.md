@@ -25,7 +25,7 @@ npm run build
 - **Never add anything that could wipe or overwrite saved data on load.** Data changes for existing phones go in as one-time, additive updates.
 - **Calendar accuracy is the point.** Dates, weekdays and moon data come from `astro.js`; keep `astro.test.js` covering them.
 - **Bump `CACHE` in `public/sw.js`** on every deploy.
-- Each day has a full note and a short print line (`PRINT_LIMIT`, first sentence by default) for a printed wheel at year end. The print layouts (24×36 personal, 36×36 shared, firsts-only) and a "year in moons" video are planned, not built.
+- Each day has a full note and a short print line (`PRINT_LIMIT`) for a printed wheel at year end. Untyped lines come from `autoPrintLine()`: first sentence if it fits, else the stamp words, else the sentence cut at a natural break (no AI; notes never leave the phone). Planned for print time: an optional "Suggest short lines" AI pass the user reviews before printing. The print layouts (24×36 personal, 36×36 shared, firsts-only) and a "year in moons" video are planned, not built.
 - **The purpose is observation of the natural world, not just firsts.** A day's stamped highlight is `entry.wonder` `{label, stamp, first}`; `first` marks a first of the year. Older entries stored `entry.first` `{label, stamp}`; always read through `wonderOf()`.
 - New stamps go in `STAMPS` in `theme.js` (24×24, stroked) and in exactly one category of `STAMP_GROUPS` (the picker shows one category at a time). Never remove or rename a stamp key: saved days refer to it. To take one out of the picker, move it to `RETIRED_STAMPS` and keep its drawing. Picker words come from `stampLabel()` (e.g. `bird` shows as "songbird").
 - Plain, warm UI wording; touch targets at least 44 px.

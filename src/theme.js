@@ -114,8 +114,40 @@ export const groupOfStamp = (name) => Math.max(0, STAMP_GROUPS.findIndex((g) => 
 
 // Short line for the printed wheel: what you typed, or the first sentence of the note.
 export const PRINT_LIMIT = 50;
-export const autoPrintLine = (note) => (note || '').trim().split(/(?<=[.!?])\s|\n/)[0].trim();
-export const printLineOf = (entry) => (entry?.printLine ?? '').trim() || autoPrintLine(entry?.note);
+const firstSentence = (note) => (note || '').trim().split(/(?<=[.!?])\s|\n/)[0].trim();
+const tidy = (text) => text.replace(/[\s,;:—–-]+$/, '').trim();
+const capital = (text) => (text ? text[0].toUpperCase() + text.slice(1) : text);
+// Natural places to cut a long sentence, best first.
+const BREAKS = [/;\s/g, /\s[—–]\s|\s-\s/g, /,\s/g, /\s(?:and|but|so|because|while|when|as|then|until|after|before|with)\s/gi];
+
+// Shortens one sentence to fit the print: cut at a natural break, else at a word, with "…".
+export function shortenLine(text, limit = PRINT_LIMIT) {
+  let t = text.trim().replace(/^(today|so|well)[,\s]+/i, '');
+  t = capital(t);
+  if (t.length <= limit) return t;
+  for (const pattern of BREAKS) {
+    let best = '';
+    for (const m of t.matchAll(pattern)) {
+      const head = tidy(t.slice(0, m.index));
+      if (head.length <= limit && head.length >= 12) best = head;
+    }
+    if (best) return best;
+  }
+  const cut = t.slice(0, limit - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${tidy(space > 12 ? cut.slice(0, space) : cut)}…`;
+}
+
+// The line used on the printed wheel when none was typed: the note's first sentence if it fits,
+// else the stamp's words if they fit, else the first sentence shortened. Always fits PRINT_LIMIT.
+export function autoPrintLine(entry) {
+  const sentence = firstSentence(entry?.note);
+  if (sentence.length <= PRINT_LIMIT) return sentence;
+  const label = (wonderOf(entry)?.label || '').trim();
+  if (label && label.length <= PRINT_LIMIT) return label;
+  return shortenLine(sentence);
+}
+export const printLineOf = (entry) => (entry?.printLine ?? '').trim() || autoPrintLine(entry);
 
 // Something noticed and stamped. Older entries saved it as `first`; those were all firsts.
 export const wonderOf = (entry) => entry?.wonder || (entry?.first ? { ...entry.first, first: true } : null);
