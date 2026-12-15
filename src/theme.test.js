@@ -26,3 +26,13 @@ describe('wonders', () => {
     expect(groupOfStamp('gone')).toBe(0);
   });
 });
+
+import { appendSpoken } from './media.js';
+describe('voice to text', () => {
+  it('adds spoken words to the note', () => {
+    expect(appendSpoken('', 'saw a heron at the creek')).toBe('Saw a heron at the creek');
+    expect(appendSpoken('Cold morning.', 'frost on the grass')).toBe('Cold morning. Frost on the grass');
+    expect(appendSpoken('The geese', 'were loud today')).toBe('The geese were loud today');
+    expect(appendSpoken('Hello', '   ')).toBe('Hello');
+  });
+});

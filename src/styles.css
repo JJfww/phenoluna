@@ -113,3 +113,4 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .stampgroups { display: flex; flex-wrap: wrap; gap: 6px; }
 .sgroup { min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid #D9CFBB; background: #FBF8F0; color: var(--ink-text); font-size: 13px; }
 .sgroup.on { background: var(--ink); border-color: var(--ink); color: #FBF8F0; }
+.listening { color: var(--ink); font-style: italic; }

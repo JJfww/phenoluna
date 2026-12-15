@@ -95,7 +95,7 @@ function About() {
           <div className="feature">
             <Icon name="photo" size={26} />
             <h3>Photos, sketches and voice</h3>
-            <p>Add a photo, a picture of your own sketch, or a voice note of the birdsong.</p>
+            <p>Add a photo or a picture of your own sketch. Or tap Voice and just talk: your words are typed into the day’s note.</p>
           </div>
           <div className="feature">
             <Moon size={26} angle={110} lit={0.68} label="" />
@@ -121,9 +121,10 @@ function About() {
         <h2 className="serif">Your notes are yours</h2>
         <ul className="plain">
           <li><strong>No account, no sign-in, no ads, no tracking.</strong></li>
-          <li><strong>Everything you write stays on your phone,</strong> including photos, sketches and voice notes. Nothing is sent to us or anyone else, and we can’t see it.</li>
+          <li><strong>Everything you write stays on your phone,</strong> including photos and sketches. Nothing is sent to us, and we can’t see it.</li>
           <li><strong>Location</strong> is asked for only to work out sunrise and moon times. It’s rounded and kept on your phone. You can skip it.</li>
           <li><strong>The camera, photos and microphone</strong> are used only when you tap Photo, Sketch or Voice.</li>
+          <li><strong>Voice to text</strong> uses your phone’s own speech service, the same one as keyboard dictation, so Apple or Google may process what you say to turn it into words. Only the words are saved, on your phone; no recording is kept.</li>
           <li><strong>Sharing happens only when you choose to.</strong> A backup file goes wherever you send it, and nowhere else.</li>
           <li>The app’s files are served by GitHub Pages, which, like any web host, may keep basic visit logs such as IP addresses. The app itself collects nothing.</li>
         </ul>

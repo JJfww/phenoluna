@@ -3,7 +3,7 @@ import { dayInfo, longDate, timeText, addDays, getWheel, wheelYearFor } from './
 import { Icon, Moon, Stamp } from './icons.jsx';
 import { STAMP_GROUPS, groupOfStamp, stampLabel, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf, wonderOf, promptFor } from './theme.js';
 import { emptyEntry } from './db.js';
-import { saveMedia, deleteMedia, shrinkImage, useMediaUrl, canRecord, startRecording } from './media.js';
+import { saveMedia, deleteMedia, shrinkImage, useMediaUrl, canTranscribe, startDictation, appendSpoken } from './media.js';
 
 const hm = (ms) => `${Math.floor(ms / 36e5)} h ${Math.round((ms % 36e5) / 6e4)} m`;
 
@@ -78,7 +78,8 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
   const [entry, setEntry] = useState(saved || emptyEntry(dayKey));
   const [stampsOpen, setStampsOpen] = useState(false);
   const [stampGroup, setStampGroup] = useState(null);
-  const [recording, setRecording] = useState(null);
+  const [listening, setListening] = useState(null);
+  const [heard, setHeard] = useState('');
   const [problem, setProblem] = useState('');
   const timer = useRef();
   const latest = useRef(entry);
@@ -107,16 +108,19 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
     } catch { setProblem('That picture couldn’t be added. Try another one.'); }
   };
 
-  const toggleRecord = async () => {
+  // Voice: what you say is typed into the note.
+  const toggleVoice = () => {
     setProblem('');
-    if (recording) {
-      const { blob, seconds } = await recording.stop();
-      setRecording(null);
-      if (blob.size) { const id = await saveMedia(blob, 'voice', dayKey, { seconds }); change({ media: [...latest.current.media, id] }, true); }
-      return;
-    }
-    try { setRecording(await startRecording()); } catch { setProblem('The microphone isn’t available. Check that this app is allowed to use it in your phone’s settings.'); }
+    if (listening) { listening.stop(); return; }
+    try {
+      setListening(startDictation({
+        onFinal: (text) => { if (latest.current.date === dayKey) change({ note: appendSpoken(latest.current.note, text) }); },
+        onInterim: setHeard,
+        onEnd: (trouble) => { setListening(null); if (timer.current) { clearTimeout(timer.current); timer.current = null; onSave(latest.current); } if (trouble) setProblem(trouble); },
+      }));
+    } catch { setProblem('Voice to text isn’t available here. Tap the microphone on your keyboard instead.'); }
   };
+  useEffect(() => () => listening?.stop(), [dayKey, listening]);
 
   const wonder = wonderOf(entry);
   // The stamped highlight of the day: any wonder, and maybe a first.
@@ -183,19 +187,20 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
           </div>
         )}
 
+        {listening && <p className="tiny listening" aria-live="polite">{heard ? `Hearing: “${heard}”` : 'Listening… speak your note, then tap Done.'}</p>}
         {entry.media.map((id) => <MediaItem key={id} id={id} onRemove={removeMedia} />)}
         {problem && <p className="warn small" role="alert">{problem}</p>}
       </section>
 
       <div className="tools">
-        {canRecord() && (
-          <button className={recording ? 'rec' : ''} onClick={toggleRecord}><Icon name={recording ? 'stop' : 'mic'} />{recording ? 'Stop' : 'Voice'}</button>
+        {canTranscribe() && (
+          <button className={listening ? 'rec' : ''} onClick={toggleVoice}><Icon name={listening ? 'stop' : 'mic'} />{listening ? 'Done' : 'Voice'}</button>
         )}
         <label className="toolbtn"><Icon name="photo" />Photo<input type="file" accept="image/*" onChange={addFile('photo')} /></label>
         <label className="toolbtn"><Icon name="sketch" />Sketch<input type="file" accept="image/*" onChange={addFile('sketch')} /></label>
         <button onClick={() => { if (!wonder) setWonder({}, true); setStampsOpen(true); }}><Icon name="stamp" />Stamp</button>
       </div>
-      <p className="tiny muted pad">Tip: tap the microphone on your keyboard to talk instead of type.</p>
+      <p className="tiny muted pad">{canTranscribe() ? 'Tap Voice and talk: your words are typed into the note.' : 'Tip: tap the microphone on your keyboard to talk instead of type.'}</p>
 
       {theirs.map((p) => <PartnerPage key={p.id} partner={p} entry={p.byDate[dayKey]} />)}
     </div>

@@ -7,7 +7,7 @@ Open it at **https://phenoluna.app**.
 - Write a note every day, by typing or with the keyboard's microphone
 - Stamp what you noticed (a painted sky, cloudy but no rain, the first daffodil) and mark the year's firsts
 - A different gentle prompt each day: what did the sky do, what did you hear outside
-- Add photos, your own sketches, and voice notes
+- Add photos and your own sketches; tap Voice to speak a note and have it typed
 - See each day's moon phase, full moon names, moonrise and sunrise, solstices, equinoxes, cross-quarter days and eclipses, all worked out on the phone
 - Pick your own ink color and handwriting font
 - Share your wheel with someone by sending them your backup file; their entries show beside yours in their own ink
