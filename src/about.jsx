@@ -136,7 +136,7 @@ function About() {
       </section>
 
       <footer className="foot small muted">
-        <p>PhenoLuna is free. Questions or ideas? <a href="https://github.com/JJfww/phenoluna/issues">Leave a note on GitHub</a>.</p>
+        <p>PhenoLuna is free. Questions or ideas? Write to <a href="mailto:hello@phenoluna.app">hello@phenoluna.app</a>.</p>
         <p>Sky calculations by Astronomy Engine. Typefaces: Fraunces, Inter, Caveat, Kalam and Cormorant Garamond.</p>
       </footer>
     </div>
