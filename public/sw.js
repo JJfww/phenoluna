@@ -1,5 +1,5 @@
 // Bump the version on every deploy.
-const CACHE = 'phenoluna-v11';
+const CACHE = 'phenoluna-v12';
 const APP_SHELL = ['./', './manifest.webmanifest', './icon-192.png'];
 
 self.addEventListener('install', (event) => {

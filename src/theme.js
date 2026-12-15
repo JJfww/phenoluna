@@ -92,18 +92,24 @@ export const STAMPS = {
   hill: '<path d="M2 20.5c3-6 9-6 12 0M10.65 16.72C13 13 18 12.5 22 15.5M2 20.5h20"/>',
   mountain: '<path d="M2 20L9 7l4 6 3-4 6 11z"/><path d="M6.3 12l1.3 1.2L9 12l1.6 1.4 1.7-1.4"/>',
   trail: '<path d="M5 21.5c3-4.5 10-4.5 8-8.5s-4-3.5-1-6M14 21.5c2-3.5 6-5.5 2.5-9S12 9.5 13 7M5 13V5M2.5 6H8l1 1-1 1H2.5z"/>',
+  duck: '<path d="M4.3 10.3c.2 1.2 1.2 2 2.7 2.2-2 1-2.5 3.5-1 5h11c2.5 0 4-2 4.5-5-2 1-4 1-6.5 0-2.5-.8-5-.5-6 0 .8-.8 1-2 .6-3.3-.6-1.8-2.8-2.4-4.3-1.5-.8.5-1.2 1.5-1 2.8z"/><path d="M4.4 9.4L2 10.2l2.4.7M10.5 14.5c2 1.3 5 1.3 7-.5M2 20.5c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/><circle cx="6.7" cy="9" r=".5"/>',
 };
 
 // The stamp picker shows one group at a time. Every stamp is in exactly one group.
 export const STAMP_GROUPS = [
   { name: 'Weather & sky', stamps: ['sun', 'sunset', 'cloud', 'rain', 'storm', 'fog', 'wind', 'snowflake', 'rainbow', 'moon', 'stars', 'shootingstar'] },
-  { name: 'Plants', stamps: ['tree', 'evergreen', 'leaf', 'sprout', 'daffodil', 'tulip', 'berries', 'acorn', 'mushroom', 'wildflowers', 'fallleaf', 'garden'] },
+  { name: 'Plants', stamps: ['tree', 'evergreen', 'leaf', 'sprout', 'daffodil', 'berries', 'acorn', 'mushroom', 'garden'] },
   { name: 'Bugs & insects', stamps: ['butterfly', 'caterpillar', 'bee', 'ladybug', 'dragonfly', 'firefly', 'web', 'spider'] },
-  { name: 'Birds', stamps: ['bird', 'flock', 'owl', 'feather', 'nest', 'robin', 'cardinal', 'bluebird', 'eagle', 'seagull'] },
+  { name: 'Birds', stamps: ['bird', 'owl', 'eagle', 'duck', 'flock', 'feather', 'nest'] },
   { name: 'Other wildlife', stamps: ['tracks', 'rabbit', 'frog', 'fish', 'snail', 'turtle', 'toad', 'slug', 'fox', 'coyote', 'deer'] },
   { name: 'Water & land', stamps: ['creek', 'pond', 'lake', 'ice', 'waves', 'ocean', 'beach', 'seashell', 'palmtree', 'rock', 'hill', 'mountain', 'trail'] },
   { name: 'Other', stamps: ['dog', 'cat', 'child', 'heart', 'house', 'campfire', 'chicken'] },
 ];
+// Taken out of the picker but kept drawn, so days that already used them still show them.
+export const RETIRED_STAMPS = ['robin', 'cardinal', 'bluebird', 'seagull', 'tulip', 'wildflowers', 'fallleaf'];
+// The word under a stamp in the picker; the stamp's key otherwise. The note says which bird or flower.
+const STAMP_LABELS = { bird: 'songbird', duck: 'waterfowl', daffodil: 'flower', shootingstar: 'shooting star', web: 'spider web', palmtree: 'palm tree', fallleaf: 'fall leaf' };
+export const stampLabel = (name) => STAMP_LABELS[name] || name;
 export const groupOfStamp = (name) => Math.max(0, STAMP_GROUPS.findIndex((g) => g.stamps.includes(name)));
 
 // Short line for the printed wheel: what you typed, or the first sentence of the note.

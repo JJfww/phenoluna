@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { dayInfo, longDate, timeText, addDays, getWheel, wheelYearFor } from './astro.js';
 import { Icon, Moon, Stamp } from './icons.jsx';
-import { STAMP_GROUPS, groupOfStamp, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf, wonderOf, promptFor } from './theme.js';
+import { STAMP_GROUPS, groupOfStamp, stampLabel, fontStyle, PRINT_LIMIT, autoPrintLine, printLineOf, wonderOf, promptFor } from './theme.js';
 import { emptyEntry } from './db.js';
 import { saveMedia, deleteMedia, shrinkImage, useMediaUrl, canRecord, startRecording } from './media.js';
 
@@ -176,7 +176,7 @@ export default function DayPage({ dayKey, settings, entry: saved, partners, show
             </div>
             {STAMP_GROUPS[stampGroup ?? groupOfStamp(wonder?.stamp)].stamps.map((s) => (
               <button key={s} className={`stampbtn ${wonder?.stamp === s ? 'on' : ''}`} aria-pressed={wonder?.stamp === s} onClick={() => { setWonder({ stamp: s }, true); setStampsOpen(false); setStampGroup(null); }}>
-                <Stamp name={s} size={30} color={settings.ink} /><span>{s}</span>
+                <Stamp name={s} size={30} color={settings.ink} /><span>{stampLabel(s)}</span>
               </button>
             ))}
             <p className="tiny full">New stamps are added from time to time.</p>
