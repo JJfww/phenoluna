@@ -1,6 +1,6 @@
 # PhenoLuna
 
-Phone PWA (React 19 + Vite, no backend) for noticing the natural world: a daily nature journal on a solstice-to-solstice "wheel of the year". Deployed to GitHub Pages from `main` (JJfww/phenoluna). Anyone can use it; each person's data lives only on their own phone.
+Phone PWA (React 19 + Vite, no backend) for noticing the natural world: a daily nature journal on a solstice-to-solstice "wheel of the year". Deployed to GitHub Pages from `main` (JJfww/phenoluna) at https://phenoluna.app (domain on Cloudflare, DNS only; jjfww.github.io/phenoluna forwards there). Anyone can use it; each person's data lives only on their own phone.
 
 ## Commands
 
@@ -20,7 +20,7 @@ npm run build
 
 ## Rules that matter
 
-- **The app was renamed from Lunar Wheel to PhenoLuna (Dec 14, 2026).** Keep the IndexedDB name `lunar-wheel` and the backup format `lunar-wheel-backup` forever, or phones lose notes and old backups stop opening. The repo JJfww/lunar-wheel is now only a redirect to /phenoluna/.
+- **The app was renamed from Lunar Wheel to PhenoLuna (Dec 14, 2026).** Keep the IndexedDB name `lunar-wheel` and the backup format `lunar-wheel-backup` forever, or phones lose notes and old backups stop opening. The repo JJfww/lunar-wheel is now only a redirect to https://phenoluna.app.
 
 - **Never add anything that could wipe or overwrite saved data on load.** Data changes for existing phones go in as one-time, additive updates.
 - **Calendar accuracy is the point.** Dates, weekdays and moon data come from `astro.js`; keep `astro.test.js` covering them.

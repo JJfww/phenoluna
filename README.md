@@ -2,6 +2,8 @@
 
 A place to notice the natural world: a painted sky, the first daffodil, a day that threatened rain and never did. One small note a day, from one winter solstice to the next, with the moon and the seasons around it. A phone web app: add it to your Home Screen and it works like an app, offline too.
 
+Open it at **https://phenoluna.app**.
+
 - Write a note every day, by typing or with the keyboard's microphone
 - Stamp what you noticed (a painted sky, cloudy but no rain, the first daffodil) and mark the year's firsts
 - A different gentle prompt each day: what did the sky do, what did you hear outside
