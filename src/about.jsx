@@ -7,6 +7,7 @@ import '@fontsource/fraunces/400-italic.css';
 import '@fontsource/caveat/500.css';
 import './styles.css';
 import './about.css';
+import { startCounting } from './analytics.js';
 import Wheel from './Wheel.jsx';
 import { Icon, Moon, Stamp } from './icons.jsx';
 import { getWheel, wheelYearFor, keyOf, shortDate, dayInfo } from './astro.js';
@@ -120,13 +121,14 @@ function About() {
       <section id="privacy" className="section">
         <h2 className="serif">Your notes are yours</h2>
         <ul className="plain">
-          <li><strong>No account, no sign-in, no ads, no tracking.</strong></li>
+          <li><strong>No account, no sign-in, no ads.</strong></li>
           <li><strong>Everything you write stays on your phone,</strong> including photos and sketches. Nothing is sent to us, and we can’t see it.</li>
           <li><strong>Location</strong> is asked for only to work out sunrise and moon times. It’s rounded and kept on your phone. You can skip it.</li>
           <li><strong>The camera, photos and microphone</strong> are used only when you tap Photo, Sketch or Voice.</li>
           <li><strong>Voice to text</strong> uses your phone’s own speech service, the same one as keyboard dictation, so Apple or Google may process what you say to turn it into words. Only the words are saved, on your phone; no recording is kept.</li>
           <li><strong>Sharing happens only when you choose to.</strong> A backup file goes wherever you send it, and nowhere else.</li>
-          <li>The app’s files are served by GitHub Pages, which, like any web host, may keep basic visit logs such as IP addresses. The app itself collects nothing.</li>
+          <li><strong>Visits are counted, anonymously.</strong> Cloudflare Web Analytics tells us roughly how many people open PhenoLuna and on what kind of device. It uses no cookies and learns nothing about you or your notes. You can turn it off in Settings.</li>
+          <li>The app’s files are served by GitHub Pages, which, like any web host, may keep basic visit logs such as IP addresses.</li>
         </ul>
         <p className="small muted">Last updated December 14, 2026.</p>
       </section>
@@ -144,4 +146,5 @@ function About() {
   );
 }
 
+startCounting();
 createRoot(document.getElementById('root')).render(<StrictMode><About /></StrictMode>);

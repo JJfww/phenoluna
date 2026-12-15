@@ -3,6 +3,7 @@ import { INKS, FONTS, fontStyle } from './theme.js';
 import { Icon } from './icons.jsx';
 import { makeBackup, backupFileName, readBackup, restoreOwn, savePartner } from './backup.js';
 import { remove } from './db.js';
+import { counting, setCounting } from './analytics.js';
 
 export function useLocation(onFound) {
   const [status, setStatus] = useState('');
@@ -148,10 +149,17 @@ export default function Settings({ settings, onChange, partners, onReload, persi
         <h2 className="label">KEEPING IT SAFE</h2>
         <p className="small">Add PhenoLuna to your Home Screen and open it from there: your phone then keeps its data for good. <a href="./about/#install">How to add it</a></p>
         <p className="tiny">{persisted ? 'This phone has agreed to keep PhenoLuna’s storage.' : 'Storage isn’t locked in yet. Opening from the Home Screen helps.'}</p>
+        <CountVisits />
         <p className="tiny">Moon, sun and season times are worked out on this phone. Nothing you write is sent anywhere. <a href="./about/#privacy">Privacy</a> · <a href="./about/">About PhenoLuna</a></p>
       </section>
     </div>
   );
+}
+
+function CountVisits() {
+  const [on, setOn] = useState(counting);
+  const change = (e) => { setCounting(e.target.checked); setOn(e.target.checked); };
+  return <label className="check"><input type="checkbox" checked={on} onChange={change} />Count my visits (anonymous, no cookies)</label>;
 }
 
 function RemovePartner({ onRemove }) {
